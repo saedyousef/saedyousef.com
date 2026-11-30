@@ -1,5 +1,5 @@
 {
-  "totalContributions": 3051,
+  "totalContributions": 3024,
   "weeks": [
     {
       "firstDay": "2025-11-30",
@@ -2086,8 +2086,13 @@
       "contributionDays": [
         {
           "date": "2026-11-29",
-          "contributionCount": 2,
+          "contributionCount": 3,
           "contributionLevel": "FIRST_QUARTILE"
+        },
+        {
+          "date": "2026-11-30",
+          "contributionCount": 0,
+          "contributionLevel": "NONE"
         }
       ]
     }
