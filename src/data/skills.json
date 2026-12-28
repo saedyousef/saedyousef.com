@@ -1,0 +1,14 @@
+{
+  "skills": {
+    "Architecture": ["System design", "API design", "Database design", "Design patterns", "Multi-tenancy", "High availability", "Scalability", "Performance", "RFCs", "Architecture reviews"],
+    "Security": ["Patch management", "Hardening", "WAF", "SBOMs", "Security logging"],
+    "Languages and frameworks": ["PHP", "Laravel", "TypeScript", "JavaScript", "Nuxt", "Go", "Bash", "Sass"],
+    "Cloud and infrastructure": ["AWS", "CloudFormation", "DigitalOcean", "Docker", "Kubernetes", "Rancher", "Linux", "Nginx", "Apache"],
+    "CI/CD and automation": ["GitHub Actions", "AWS CodeBuild", "AWS CodePipeline", "Container registries", "n8n", "Internal tooling"],
+    "Integrations": ["REST APIs", "Webhooks", "SDKs", "Payment gateways", "Delivery providers", "Microsoft Teams"],
+    "Data and search": ["MySQL", "SQLite", "Redis", "Algolia", "Indexing", "Query optimization"],
+    "Quality": ["PHPUnit", "Vitest", "Code review", "Production debugging", "Upgrades and migrations"],
+    "Leading teams": ["Technical planning", "Mentoring", "Developer onboarding", "Documentation", "Scrum"],
+    "AI tools": ["Claude Code", "OpenAI Codex", "GitHub Copilot", "Cursor"]
+  }
+}

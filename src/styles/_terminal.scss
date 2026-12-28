@@ -1,0 +1,235 @@
+@use 'mixins';
+
+.terminal {
+    position: relative;
+
+    a {
+        color: var(--bright);
+        @include mixins.underline(#636366);
+    }
+}
+
+.tp-start {
+    @include mixins.plain-button;
+    padding: 0.6rem 1rem;
+    border-radius: 0.375rem;
+    background: var(--text);
+    color: var(--bg);
+    font-weight: 600;
+    transition: background 0.2s, color 0.2s, padding 0.2s;
+
+    &:hover {
+        background: var(--bright);
+    }
+
+    &.starting {
+        padding-left: 2.2rem;
+        background: var(--surface);
+        color: var(--muted);
+        cursor: default;
+    }
+}
+
+.tp-spinner {
+    position: absolute;
+    top: 0;
+    left: 0;
+    color: var(--text);
+    font-size: 1.25rem;
+    line-height: 1;
+
+    &.moving {
+        transition: transform 0.12s ease-out;
+    }
+}
+
+// Keeps its place while the spinner is still on its way.
+.tp-pending {
+    visibility: hidden;
+}
+
+// No window around it: the shell sits on the page like the rest of the text.
+.tp-screen {
+    position: relative;
+    height: 21rem;
+    outline: 0;
+    overflow-y: auto;
+    cursor: text;
+    line-height: 1.75;
+    scrollbar-color: #48484a transparent;
+    scrollbar-width: thin;
+
+    @include mixins.phone {
+        height: 32rem;
+        font-size: 0.8rem;
+    }
+}
+
+.tp-welcome {
+    margin-bottom: 0.75rem;
+    color: var(--muted);
+}
+
+.tp-line {
+    display: grid;
+    grid-template-columns: 12.75rem minmax(0, 1fr);
+    column-gap: 1rem;
+
+    @include mixins.phone {
+        grid-template-columns: 7rem minmax(0, 1fr);
+        column-gap: 0.75rem;
+    }
+
+    &.tp-plain {
+        display: block;
+        white-space: pre-wrap;
+    }
+
+    + .tp-command {
+        margin-top: 0.75rem;
+    }
+}
+
+.tp-plain + .tp-plain {
+    margin-top: 0.6rem;
+}
+
+.tp-label {
+    color: var(--muted);
+}
+
+.tp-value {
+    min-width: 0;
+    overflow-wrap: anywhere;
+}
+
+.tp-command {
+    color: var(--bright);
+}
+
+.tp-strong {
+    color: var(--bright);
+    font-weight: 700;
+}
+
+.tp-prompt {
+    flex-shrink: 0;
+    color: var(--live);
+    white-space: pre;
+}
+
+.tp-form {
+    display: flex;
+    align-items: center;
+
+    .tp-lines:not(:empty) + & {
+        margin-top: 0.75rem;
+    }
+}
+
+.tp-cursor {
+    width: 0.6em;
+    height: 1.25em;
+    margin-right: 0.6em;
+    background: var(--bright);
+
+    @include mixins.motion {
+        animation: tp-blink 1.4s step-end infinite;
+    }
+
+    .tp-form:focus-within & {
+        display: none;
+    }
+}
+
+@keyframes tp-blink {
+    50% {
+        opacity: 0;
+    }
+}
+
+.tp-input {
+    flex: 1;
+    min-width: 0;
+    border: 0;
+    outline: 0;
+    background: none;
+    caret-color: var(--bright);
+    caret-shape: block;
+    color: var(--bright);
+    font: inherit;
+
+    // iOS zooms the page when a focused field is smaller than 16px.
+    @include mixins.touch {
+        font-size: 1rem;
+    }
+
+    &::placeholder {
+        color: var(--muted);
+        opacity: 1;
+    }
+
+    &:focus::placeholder {
+        color: transparent;
+    }
+}
+
+.tp-bar {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: 0.5rem 1.5rem;
+    margin-top: 1rem;
+    padding: 0.4rem;
+    border-radius: 0.375rem;
+    background: var(--surface);
+    font-size: 0.8rem;
+
+    > * {
+        transition: opacity 0.25s;
+    }
+
+    &.loading > * {
+        opacity: 0.35;
+    }
+}
+
+.tp-commands {
+    display: flex;
+    flex-wrap: wrap;
+    row-gap: 0.25rem;
+}
+
+.tp-run {
+    @include mixins.plain-button;
+    padding: 0.25rem 0.5rem;
+    border-radius: 0.25rem;
+    color: var(--body);
+
+    &:hover {
+        color: var(--text);
+    }
+
+    &.active {
+        background: var(--text);
+        color: var(--bg);
+    }
+}
+
+.tp-keys {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-right: 0.6rem;
+    color: var(--muted);
+
+    // No room for the key hints, or no keyboard to use them with.
+    @media (max-width: 1080px), (pointer: coarse) {
+        display: none;
+    }
+
+    kbd {
+        color: var(--text);
+        font: inherit;
+    }
+}

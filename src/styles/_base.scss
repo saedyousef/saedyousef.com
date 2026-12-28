@@ -1,0 +1,43 @@
+@use 'mixins';
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+html {
+    scroll-padding-top: 1rem;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
+
+    @include mixins.motion {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    background: var(--bg);
+    color: var(--body);
+    font: 0.875rem/1.7 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, 'Liberation Mono', monospace;
+}
+
+a {
+    color: var(--text);
+    @include mixins.underline;
+}
+
+strong {
+    color: var(--text);
+    font-weight: 500;
+}
+
+:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+
+::selection {
+    background: var(--text);
+    color: var(--bg);
+}

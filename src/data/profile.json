@@ -1,0 +1,20 @@
+{
+    "name": "Saed Yousef",
+    "title": "Lead Developer",
+    "subtitle": "It is just software that has to work.",
+    "about": [
+        "I design backend systems, and I know how to secure them.",
+        "I've been working in software engineering for the past decade. My career started with building features and applications, but over time my work moved more toward system design, architecture, technical decision-making, and making systems easier to operate and maintain.",
+        "I speak Arabic, English and German."
+    ],
+    "more": [
+        "Today I'm responsible for both technical direction and day-to-day engineering work. I'm still very close to the code and the systems we run, and I enjoy working on problems where engineering has a direct impact on how the business operates.",
+        "I care a lot about building systems that are practical, reliable, and understandable. I prefer simple solutions that solve the real problem over complicated designs that look good only on paper."
+    ],
+    "contact": {
+        "email": "me@saedyousef.com",
+        "github": "https://github.com/saedyousef",
+        "linkedin": "https://www.linkedin.com/in/saedyousef",
+        "website": "https://saedyousef.com"
+    }
+}

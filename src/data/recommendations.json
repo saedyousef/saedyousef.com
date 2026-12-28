@@ -1,0 +1,27 @@
+[
+    {
+        "name": "Michael Tils",
+        "relation": "My team lead for three years at IPO Solutions",
+        "quote": "As the team grew he took full responsibility for the new developers and under the most difficult circumstances he kept calm, trained the junior developers, did code review and helped everyone in the team understand the code and the business. This makes him the lead developer of this team in my view. A role he more than earned."
+    },
+    {
+        "name": "Mohammad Abulebbeh",
+        "relation": "Technical Team Lead at Classera",
+        "quote": "He explains complex ideas clearly, listens actively, and always contributes positively in team discussions."
+    },
+    {
+        "name": "Abdullah Abu Sall",
+        "relation": "My team lead at Classera",
+        "quote": "Saed has also shown that he is very proficient and was always able to meet our deadlines."
+    },
+    {
+        "name": "Abdulrahman Abu Tarboush",
+        "relation": "Technical Team Lead, worked with me on the same team",
+        "quote": "You can always depend on him to take responsibility and get things done."
+    },
+    {
+        "name": "Obieda Habboush",
+        "relation": "CTO at PRBC Network, worked with me at Classera",
+        "quote": "His technical skills, problem-solving ability, and collaborative nature made our projects better."
+    }
+]

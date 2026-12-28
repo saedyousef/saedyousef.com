@@ -1,0 +1,66 @@
+[
+    {
+        "title": "Jordan Offers Back Office",
+        "description": "The web app that runs a workshop for custom signage and handcrafted products. Employees and management handle every operation and workflow in it.",
+        "links": [
+            {
+                "label": "The shop it runs",
+                "href": "https://jordanoffers.net"
+            }
+        ]
+    },
+    {
+        "title": "PHP n8n Client",
+        "description": "Trigger n8n webhooks from PHP and track the workflow runs. It is strongly typed and works with any PSR-18 HTTP client.",
+        "code": {
+            "language": "php",
+            "text": "$response = $client->webhooks()->trigger(\n    Webhook::fromUri($uri),\n    WebhookRequest::json([\n        'orderId' => 'ORD-1001',\n        'total' => 129.50,\n    ]),\n);"
+        },
+        "links": [
+            {
+                "label": "GitHub",
+                "href": "https://github.com/php-n8n/client"
+            },
+            {
+                "label": "Docs",
+                "href": "https://php-n8n.com"
+            },
+            {
+                "label": "Packagist",
+                "href": "https://packagist.org/packages/php-n8n/client"
+            }
+        ]
+    },
+    {
+        "title": "Repository Dispatch",
+        "description": "A GitHub Action that starts a workflow in another repository.",
+        "code": {
+            "language": "yaml",
+            "text": "- uses: saedyousef/repository-dispatch@v0.1\n  with:\n    owner: your-org\n    repo: app-service\n    event_type: example-event"
+        },
+        "links": [
+            {
+                "label": "GitHub",
+                "href": "https://github.com/saedyousef/repository-dispatch"
+            }
+        ]
+    },
+    {
+        "title": "Workflow Dispatcher",
+        "description": "Run any GitHub Actions workflow from the browser, with your own inputs and a local history.",
+        "code": {
+            "language": "http",
+            "text": "POST /repos/you/app/actions/workflows/deploy.yml/dispatches\n\n{\n  \"ref\": \"main\",\n  \"inputs\": { \"environment\": \"staging\" }\n}"
+        },
+        "links": [
+            {
+                "label": "Open it",
+                "href": "https://workflow-dispatcher.saedyousef.com/"
+            },
+            {
+                "label": "Source",
+                "href": "https://github.com/saedyousef/workflow-dispatcher"
+            }
+        ]
+    }
+]

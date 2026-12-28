@@ -1,0 +1,49 @@
+$empty: #1c1c1e;
+$levels: (
+    'FIRST_QUARTILE': #36383d,
+    'SECOND_QUARTILE': #50545b,
+    'THIRD_QUARTILE': #7b818b,
+    'FOURTH_QUARTILE': #b4bac4
+);
+
+.calendar {
+    display: block;
+    width: 100%;
+    max-width: 36.5rem;
+    height: auto;
+    margin-top: 0.4rem;
+}
+
+.day {
+    fill: $empty;
+    transition: fill 0.3s;
+
+    @each $level, $color in $levels {
+        &[data-level='#{$level}'] {
+            fill: $color;
+        }
+    }
+
+    &.eaten {
+        fill: $empty;
+    }
+}
+
+.snake {
+    fill: none;
+    stroke: var(--live);
+    stroke-linecap: round;
+    stroke-linejoin: round;
+    pointer-events: none;
+}
+
+.snake-eye {
+    fill: var(--bg);
+    pointer-events: none;
+}
+
+.snake-score {
+    margin-top: 0.6rem;
+    color: var(--muted);
+    font-size: 0.8rem;
+}

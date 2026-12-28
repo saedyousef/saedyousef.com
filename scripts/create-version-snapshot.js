@@ -20,7 +20,7 @@ if (!existsSync(resolve(distDir, 'index.html'))) {
     fail('Missing dist/index.html. Run npm run build before creating a snapshot.');
 }
 
-const snapshotDir = resolve(rootDir, version);
+const snapshotDir = resolve(rootDir, 'public', version);
 const deploySnapshotDir = resolve(distDir, version);
 
 if (existsSync(snapshotDir)) {

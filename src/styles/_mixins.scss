@@ -1,0 +1,34 @@
+@mixin phone {
+    @media (max-width: 760px) {
+        @content;
+    }
+}
+
+@mixin touch {
+    @media (pointer: coarse) {
+        @content;
+    }
+}
+
+@mixin motion {
+    @media (prefers-reduced-motion: no-preference) {
+        @content;
+    }
+}
+
+// A button without the look of the browser.
+@mixin plain-button {
+    border: 0;
+    background: none;
+    cursor: pointer;
+    font: inherit;
+}
+
+@mixin underline($color: var(--control)) {
+    text-decoration-color: $color;
+    text-underline-offset: 0.2em;
+
+    &:hover {
+        text-decoration-color: currentColor;
+    }
+}

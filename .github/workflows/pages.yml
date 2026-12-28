@@ -25,12 +25,12 @@ jobs:
 
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v7
         with:
-          node-version: '20.19.0'
+          node-version-file: .nvmrc
           cache: npm
 
       - name: Install dependencies
@@ -41,7 +41,10 @@ jobs:
           GH_CONTRIBUTION_TOKEN: ${{ secrets.GH_CONTRIBUTION_TOKEN }}
           GITHUB_TOKEN: ${{ github.token }}
           GITHUB_LOGIN: saedyousef
-        run: node scripts/fetch-github-activity.mjs
+        run: node scripts/fetch-github-activity.js
+
+      - name: Lint
+        run: npm run lint
 
       - name: Run tests
         run: npm test
@@ -69,7 +72,7 @@ jobs:
         run: |
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git add "$VERSION"
+          git add "public/$VERSION"
           if git diff --cached --quiet; then
             echo "No snapshot changes to commit."
           else

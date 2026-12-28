@@ -1,0 +1,18 @@
+{
+  "canonicalDomain": "saedyousef.com",
+  "theme": "v2 minimal portfolio",
+  "contactLinks": [
+    {
+      "label": "GitHub",
+      "urlKey": "github"
+    },
+    {
+      "label": "LinkedIn",
+      "urlKey": "linkedin"
+    },
+    {
+      "label": "Source of this site",
+      "url": "https://github.com/saedyousef/saedyousef.com"
+    }
+  ]
+}

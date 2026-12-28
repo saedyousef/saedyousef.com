@@ -1,0 +1,107 @@
+@use 'mixins';
+
+main {
+    width: 100%;
+    max-width: 66rem;
+    margin: 0 auto;
+    padding-inline: 2rem;
+
+    @include mixins.phone {
+        padding-inline: 1.25rem;
+    }
+}
+
+h1,
+h2,
+h3 {
+    color: var(--text);
+}
+
+h1 {
+    font-size: clamp(2.6rem, 9vw, 6.3rem);
+    font-weight: 700;
+    letter-spacing: -0.04em;
+    line-height: 1;
+    // Lines the S up with the terminal edge.
+    margin-left: -0.05em;
+}
+
+// The title runs on as a thin line, which separates the sections.
+h2 {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    margin-bottom: 1.5rem;
+    font-size: 1.5rem;
+    font-weight: 600;
+    line-height: 1.25;
+
+    &::after {
+        content: '';
+        flex: 1;
+        height: 1px;
+        background: var(--line);
+    }
+}
+
+h3 {
+    font-size: 1rem;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+#home {
+    padding-block: clamp(2rem, 7vh, 4.5rem) 4rem;
+}
+
+.intro {
+    min-height: 1.4em;
+    margin: 1.25rem 0 2.25rem;
+    color: var(--text);
+    font-size: clamp(0.75rem, 3.8vw, 1.75rem);
+    font-weight: 500;
+    letter-spacing: -0.02em;
+    line-height: 1.4;
+}
+
+section {
+    padding-block: 1rem 3rem;
+
+    &[hidden] {
+        display: none;
+    }
+
+    .loading & {
+        visibility: hidden;
+    }
+}
+
+// Label on the left, facts on the right, like the terminal output.
+.row {
+    display: grid;
+    grid-template-columns: 13.5rem minmax(0, 1fr);
+    column-gap: 1.5rem;
+
+    @include mixins.phone {
+        grid-template-columns: minmax(0, 1fr);
+    }
+}
+
+.row-label {
+    color: var(--muted);
+}
+
+.links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.25rem 1.25rem;
+    margin-top: 0.6rem;
+}
+
+// Reads as text, works as a button.
+.text-button {
+    @include mixins.plain-button;
+    @include mixins.underline;
+    color: var(--text);
+    text-decoration-line: underline;
+}

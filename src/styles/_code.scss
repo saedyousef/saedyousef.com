@@ -1,0 +1,31 @@
+code {
+    font: inherit;
+}
+
+pre {
+    overflow-x: auto;
+    padding: 1rem 1.25rem;
+    border-radius: 0.375rem;
+    background: var(--surface);
+    color: var(--text);
+    font: inherit;
+    font-size: 0.8rem;
+    line-height: 1.65;
+}
+
+// The dark theme of JetBrains IDEs, to go with their typeface.
+$colors: (
+    'keyword': #cf8e6d,
+    'string': #6aab73,
+    'number': #2aacb8,
+    'function': #56a8f5,
+    'variable': #c77dbb,
+    'key': #c77dbb,
+    'type': #e0bb65
+);
+
+@each $name, $color in $colors {
+    .code-#{$name} {
+        color: $color;
+    }
+}

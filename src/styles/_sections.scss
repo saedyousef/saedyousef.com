@@ -1,0 +1,98 @@
+@use 'mixins';
+
+#experience,
+#references {
+    .row + .row {
+        margin-top: 1.6rem;
+    }
+
+    .row-label {
+        @include mixins.phone {
+            margin-bottom: 0.25rem;
+        }
+    }
+}
+
+#experience {
+    h3 + p {
+        margin-top: 0.15rem;
+    }
+
+    .row-label {
+        line-height: 1.5rem;
+    }
+
+    .row-body p + p {
+        margin-top: 0.5rem;
+    }
+}
+
+.now {
+    color: var(--live);
+}
+
+#references {
+    .name {
+        color: var(--text);
+        font-weight: 600;
+    }
+
+    blockquote {
+        color: var(--text);
+        font-size: 1rem;
+        // Hangs the opening quote mark so the words line up.
+        text-indent: -0.6em;
+    }
+
+    .row:first-child blockquote {
+        font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+        line-height: 1.6;
+    }
+}
+
+.project {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1.25fr);
+    gap: 1rem 3rem;
+    align-items: start;
+
+    @include mixins.phone {
+        grid-template-columns: minmax(0, 1fr);
+    }
+
+    // Projects without a code sample use the full width.
+    > :only-child {
+        grid-column: 1 / -1;
+        max-width: 46rem;
+    }
+
+    + .project {
+        margin-top: 2rem;
+    }
+
+    h3 + p {
+        margin-top: 0.3rem;
+    }
+}
+
+#skills {
+    .row + .row {
+        margin-top: 0.4rem;
+
+        @include mixins.phone {
+            margin-top: 0.9rem;
+        }
+    }
+
+    .row-body {
+        color: var(--text);
+    }
+}
+
+.email {
+    margin-bottom: 0.75rem;
+    font-size: clamp(1.25rem, 5vw, 2.25rem);
+    font-weight: 600;
+    letter-spacing: -0.03em;
+    line-height: 1.3;
+}

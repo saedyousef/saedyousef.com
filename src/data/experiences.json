@@ -1,0 +1,68 @@
+[
+    {
+        "company": "Awardit DACH",
+        "url": "https://www.awardit-solutions.com",
+        "position": "Lead Developer",
+        "start": "Feb 2026",
+        "end": "Present",
+        "location": "Bruchsal, Germany",
+        "workType": "Hybrid",
+        "description": "I maintain and operate a multi-tenant platform with very high availability at very low cost. I also lead technical planning, RFCs and architecture decisions, fix production issues, and improve CI/CD and automation for internal teams.\nI also work with the SOC team on security. When a vendor releases a security patch, I have **all six of our apps running it in production within 17 minutes**."
+    },
+    {
+        "company": "Jordan Offers",
+        "url": "https://jordanoffers.net",
+        "position": "Technical Director",
+        "start": "Mar 2026",
+        "end": "Present",
+        "location": "Amman, Jordan",
+        "workType": "Remote",
+        "description": "In my spare time, I look after the technical side of a workshop and online shop for custom signage and handcrafted products. I also built **the back office it runs on**."
+    },
+    {
+        "company": "Joshops",
+        "url": "https://joshops.com",
+        "position": "Software Architect",
+        "start": "Apr 2026",
+        "end": "Jul 2026",
+        "location": "Remote",
+        "workType": "Remote",
+        "description": "Architecture for an ecommerce platform: service boundaries, catalog, ordering and integrations."
+    },
+    {
+        "company": "IPO Solutions",
+        "position": "Development Team Lead",
+        "start": "Aug 2021",
+        "end": "Feb 2026",
+        "location": "Weingarten & Bruchsal, Germany",
+        "workType": "Remote, on-site and hybrid",
+        "description": "Started as a Software Engineer, then Senior, then Development Team Lead. Cut deployments **from about 27 minutes to 7**, homepage loading **from about 4 seconds to under 500ms**, and wasted resource usage **by around 35%**."
+    },
+    {
+        "company": "Freelance",
+        "position": "Freelance Software Engineer",
+        "start": "May 2020",
+        "end": "Jun 2021",
+        "location": "Remote",
+        "workType": "Remote",
+        "description": "APIs, integrations and full-stack PHP applications for clients, deployed on AWS."
+    },
+    {
+        "company": "Plexable",
+        "position": "Senior Software Engineer",
+        "start": "Aug 2019",
+        "end": "Jan 2020",
+        "location": "Amman, Jordan",
+        "workType": "On-site",
+        "description": "Backend services, APIs and SDKs that connect delivery providers and other external systems."
+    },
+    {
+        "company": "Classera",
+        "position": "Software Engineer",
+        "start": "Jul 2016",
+        "end": "Jul 2019",
+        "location": "Amman, Jordan",
+        "workType": "On-site",
+        "description": "APIs, integrations, payment gateways and servers for an education platform. Led backend API development for multiple projects."
+    }
+]

@@ -1,6 +1,6 @@
 # SaedYousef.com Portfolio
 
-This repository contains Saed Yousef's personal portfolio site. It is a fast static site with an exe.dev-inspired minimal UI, system light/dark color scheme, JSON-backed content, and a GitHub contribution heatmap.
+This repository contains Saed Yousef's personal portfolio site. It is a static site built with Vite, TypeScript and SCSS, without a framework: a dark, minimal page with a terminal that visitors can type in, and a GitHub contribution calendar that a snake eats.
 
 ## Local Development
 
@@ -36,21 +36,42 @@ npm run typecheck
 npm run build
 ```
 
-## Data Files
+## Structure
 
-- `datasets/profile.json`: name, title, about copy, and contact URLs
-- `datasets/site.json`: navigation, section labels, CTAs, social links, and contact copy
-- `datasets/experiences.json`: experience timeline
-- `datasets/education.json`: education cards
-- `datasets/skills.json`: grouped skills and technologies
-- `datasets/projects.json`: selected project cards and links
-- `datasets/github_activities.json`: local fallback contribution calendar
+```
+index.html          the page; src/main.ts fills it
+src/
+  main.ts           entry point
+  page.ts           renders the sections
+  types.ts          shapes of the data
+  data/             all content, as JSON
+  terminal/         the shell: commands and animations
+  snake/            the contribution calendar and the snake's route
+  utils/            DOM helpers and the code highlighter
+  styles/           SCSS, one partial per part of the page
+public/             copied to the build as it is: CNAME, favicon and old versions
+tests/              Vitest, one file per topic
+scripts/            GitHub activity refresh and version snapshots
+```
 
-The current root site is v2. The v1 static snapshot is preserved in `v1/` and should not be edited.
+## Content
+
+All content lives in `src/data` and becomes part of the build:
+
+- `profile.json`: name, title, intro, the text `whoami` and `about` print, and contact URLs
+- `site.json`: domain and contact links
+- `experiences.json`: roles; wrap a result in `**` to make it stand out
+- `recommendations.json`: quotes from LinkedIn recommendations, kept word for word; the first one shows larger. The section opens with the `references` command, or directly at `/#references`
+- `education.json`: education, printed by `whoami`
+- `skills.json`: grouped skills and technologies
+- `projects.json`: projects with links and an optional code sample (`php`, `yaml` or `http`)
+- `github_activities.json`: contribution calendar; every deployment refreshes it
+
+The current root site is v2. The v1 static snapshot is preserved in `public/v1/` and should not be edited.
 
 ## Deployment
 
-The `Pages` workflow runs on pushes to `main`, manual dispatch, and every four hours. It refreshes GitHub activity data in the workflow workspace, runs checks, builds with Vite, verifies `dist/CNAME`, and publishes `dist` to the `gh-pages` branch.
+The `Pages` workflow runs on pushes to `main`, manual dispatch, and every four hours. It uses the Node.js version in `.nvmrc`, refreshes GitHub activity data in the workflow workspace, runs checks, builds with Vite, verifies `dist/CNAME`, and publishes `dist` to the `gh-pages` branch.
 
 The custom domain is `saedyousef.com`.
 
@@ -58,7 +79,7 @@ The root URL, `https://saedyousef.com`, always serves the latest build.
 
 ## Versioned Snapshots
 
-Historical releases are stored as complete static snapshots in version folders such as `v1`, `v2`, and `v3`. The deployed site exposes them as `https://saedyousef.com/v1/`, `https://saedyousef.com/v2/`, and so on.
+Historical releases are stored as complete static snapshots in version folders such as `public/v1`, `public/v2`, and `public/v3`. The deployed site exposes them as `https://saedyousef.com/v1/`, `https://saedyousef.com/v2/`, and so on.
 
 To create a new version from GitHub Actions:
 
@@ -78,13 +99,13 @@ npm run build
 npm run snapshot -- v2
 ```
 
-Commit the generated `v2` folder with the source changes that introduce that release.
+Commit the generated `public/v2` folder with the source changes that introduce that release.
 
 ## Path Compatibility
 
-The Vite build uses a relative base path so generated assets are referenced as `./assets/...` instead of `/assets/...`. Source HTML, CSS font URLs, and static data fetches also use relative paths. This allows the same build output to work from both `https://saedyousef.com/` and `https://saedyousef.com/v1/` without a backend or server rewrites.
+The Vite build uses a relative base path (`base: './'`), so generated assets are referenced as `./assets/...` instead of `/assets/...`. This allows the same build output to work from both `https://saedyousef.com/` and `https://saedyousef.com/v1/` without a backend or server rewrites.
 
-Avoid root-absolute paths in website code, including `/assets/app.js`, `/assets/style.css`, `/datasets/site.json`, and `/ts/main.ts`. Use relative paths instead.
+Vite rewrites the root-absolute paths in `index.html`, such as `/src/main.ts` and `/favicon.svg`. Avoid them in TypeScript, where nothing rewrites them.
 
 ## Version Subdomains
 
@@ -97,7 +118,7 @@ Use one of these Cloudflare options if version subdomains are needed later:
 
 ## Requirements
 
-- Node.js `>=20.19.0`
+- Node.js 26, the version in `.nvmrc` (24.15 or newer also works)
 - npm
 
 ## License
