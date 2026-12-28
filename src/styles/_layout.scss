@@ -50,6 +50,12 @@ h3 {
     line-height: 1.5;
 }
 
+.no-script {
+    max-width: 40rem;
+    margin: 0 auto;
+    padding: 4rem 2rem;
+}
+
 #home {
     padding-block: clamp(2rem, 7vh, 4.5rem) 4rem;
 }

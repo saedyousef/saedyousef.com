@@ -62,5 +62,19 @@
                 "href": "https://github.com/saedyousef/workflow-dispatcher"
             }
         ]
+    },
+    {
+        "title": "saedyousef.com",
+        "description": "This website: a shell to type in, a snake that eats my GitHub contributions, and all content in JSON files. Built without a framework.",
+        "code": {
+            "language": "json",
+            "text": "{\n  \"company\": \"Awardit DACH\",\n  \"position\": \"Lead Developer\",\n  \"start\": \"Feb 2026\",\n  \"end\": \"Present\"\n}"
+        },
+        "links": [
+            {
+                "label": "GitHub",
+                "href": "https://github.com/saedyousef/saedyousef.com"
+            }
+        ]
     }
 ]

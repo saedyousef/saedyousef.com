@@ -44,6 +44,7 @@ src/
   main.ts           entry point
   page.ts           renders the sections
   types.ts          shapes of the data
+  llms.ts           writes llms.txt, the page as plain text for AI assistants
   data/             all content, as JSON
   terminal/         the shell: commands and animations
   snake/            the contribution calendar and the snake's route
@@ -56,7 +57,7 @@ scripts/            GitHub activity refresh and version snapshots
 
 ## Content
 
-All content lives in `src/data` and becomes part of the build:
+All content lives in `src/data` and becomes part of the build. [`src/data/README.md`](src/data/README.md) describes every file and field; in short:
 
 - `profile.json`: name, title, intro, the text `whoami` and `about` print, and contact URLs
 - `site.json`: domain and contact links
@@ -64,7 +65,7 @@ All content lives in `src/data` and becomes part of the build:
 - `recommendations.json`: quotes from LinkedIn recommendations, kept word for word; the first one shows larger. The section opens with the `references` command, or directly at `/#references`
 - `education.json`: education, printed by `whoami`
 - `skills.json`: grouped skills and technologies
-- `projects.json`: projects with links and an optional code sample (`php`, `yaml` or `http`)
+- `projects.json`: projects with links and an optional code sample (`php`, `yaml`, `http` or `json`)
 - `github_activities.json`: contribution calendar; every deployment refreshes it
 
 The current root site is v2. The v1 static snapshot is preserved in `public/v1/` and should not be edited.

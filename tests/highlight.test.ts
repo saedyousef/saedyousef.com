@@ -21,5 +21,7 @@ describe('code samples', () => {
         expect(colours('- uses: me/action@v1\n  with:', 'yaml')).toEqual(['key uses', 'string me/action@v1', 'key with']);
         expect(colours('POST /repos/x\n{ "ref": "main" }', 'http'))
             .toEqual(['keyword POST', 'function /repos/x', 'key "ref"', 'string "main"']);
+        expect(colours('{ "end": "Present", "open": true, "count": 12 }', 'json'))
+            .toEqual(['key "end"', 'string "Present"', 'key "open"', 'keyword true', 'key "count"', 'number 12']);
     });
 });

@@ -4,7 +4,8 @@ import { el } from './dom';
 const PATTERNS = {
     php: /(?<string>'[^']*')|(?<variable>\$\w+)|(?<function>\w+(?=\())|(?<type>[A-Z]\w*)|(?<number>\d+(?:\.\d+)?)/g,
     yaml: /(?<key>[\w-]+(?=:))|(?<string>[^\s:][^:\n]*$)/gm,
-    http: /(?<keyword>^[A-Z]+(?= \/))|(?<function>\/\S+)|(?<key>"[^"]*"(?=:))|(?<string>"[^"]*")/g
+    http: /(?<keyword>^[A-Z]+(?= \/))|(?<function>\/\S+)|(?<key>"[^"]*"(?=:))|(?<string>"[^"]*")/g,
+    json: /(?<key>"[^"]*"(?=:))|(?<string>"[^"]*")|(?<keyword>\b(?:true|false|null)\b)|(?<number>-?\d+(?:\.\d+)?)/g
 };
 
 export type Language = keyof typeof PATTERNS;
