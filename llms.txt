@@ -4,7 +4,7 @@
 
 This is the content of https://saedyousef.com as plain text. "I" and "my" mean Saed Yousef, except inside the quotes from other people.
 
-I design backend systems, and I know how to secure them.
+I'm a Palestinian software engineer. I design backend systems, and I know how to secure them.
 
 I've been working in software engineering for the past decade. My career started with building features and applications, but over time my work moved more toward system design, architecture, technical decision-making, and making systems easier to operate and maintain.
 
@@ -27,6 +27,7 @@ I care a lot about building systems that are practical, reliable, and understand
 ## Work
 
 - **Jordan Offers Back Office**: The web app that runs a workshop for custom signage and handcrafted products. Employees and management handle every operation and workflow in it. [The shop it runs](https://jordanoffers.net)
+- **StandWithPalestine**: Badges that show support for Palestine, made for READMEs, websites and profiles. [GitHub](https://github.com/saedyousef/StandWithPalestine)
 - **PHP n8n Client**: Trigger n8n webhooks from PHP and track the workflow runs. It is strongly typed and works with any PSR-18 HTTP client. [GitHub](https://github.com/php-n8n/client), [Docs](https://php-n8n.com), [Packagist](https://packagist.org/packages/php-n8n/client)
 - **Repository Dispatch**: A GitHub Action that starts a workflow in another repository. [GitHub](https://github.com/saedyousef/repository-dispatch)
 - **Workflow Dispatcher**: Run any GitHub Actions workflow from the browser, with your own inputs and a local history. [Open it](https://workflow-dispatcher.saedyousef.com/), [Source](https://github.com/saedyousef/workflow-dispatcher)
