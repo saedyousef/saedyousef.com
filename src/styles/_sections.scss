@@ -60,7 +60,7 @@
         grid-template-columns: minmax(0, 1fr);
     }
 
-    // Projects without a code sample use the full width.
+    // Projects without a code sample or images use the full width.
     > :only-child {
         grid-column: 1 / -1;
         max-width: 46rem;
@@ -72,6 +72,20 @@
 
     h3 + p {
         margin-top: 0.3rem;
+    }
+}
+
+.project-images {
+    display: grid;
+    grid-template-columns: repeat(2, fit-content(50%));
+    gap: 0.75rem;
+    padding: 1.25rem;
+    border-radius: 0.375rem;
+    background: var(--surface);
+
+    img {
+        max-width: 100%;
+        height: auto;
     }
 }
 

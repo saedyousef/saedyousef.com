@@ -60,6 +60,30 @@ h3 {
     padding-block: clamp(2rem, 7vh, 4.5rem) 4rem;
 }
 
+// Next to the name, or above it when there is no room.
+.stand {
+    float: right;
+    margin-top: 0.7rem;
+    border-radius: 0.375rem;
+
+    img {
+        display: block;
+        width: auto;
+        height: 1.75rem;
+    }
+
+    @include mixins.phone {
+        float: none;
+        display: block;
+        width: fit-content;
+        margin-block: 0 1.25rem;
+
+        img {
+            height: 1.5rem;
+        }
+    }
+}
+
 .intro {
     min-height: 1.4em;
     margin: 1.25rem 0 2.25rem;

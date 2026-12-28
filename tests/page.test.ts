@@ -1,3 +1,4 @@
+import { existsSync } from 'node:fs';
 import { describe, expect, it, vi } from 'vitest';
 import { portfolio } from '../src/data';
 import { openPage, text } from './helpers';
@@ -42,6 +43,19 @@ describe('page', () => {
         expect(results).toContain('from about 27 minutes to 7');
         expect(text('#experience')).not.toContain('**');
         expect(document.querySelectorAll('.now')).toHaveLength(experiences.filter(({ end }) => end === 'Present').length);
+    });
+
+    it('shows the StandWithPalestine badge first, and every image that a project lists', () => {
+        openPage();
+
+        const badge = document.querySelector('#home > :first-child')!;
+        expect(badge.getAttribute('href')).toBe('https://github.com/saedyousef/StandWithPalestine');
+        const files = [...document.querySelectorAll('main img')].map(image => {
+            expect(image.getAttribute('alt')).toBeTruthy();
+            return image.getAttribute('src')!.replace(/^\.?\//, 'public/');
+        });
+        expect(files).toHaveLength(1 + projects.flatMap(project => project.images ?? []).length);
+        files.forEach(file => expect(existsSync(file)).toBe(true));
     });
 
     it('draws one cell per day', () => {

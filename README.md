@@ -50,7 +50,7 @@ src/
   snake/            the contribution calendar and the snake's route
   utils/            DOM helpers and the code highlighter
   styles/           SCSS, one partial per part of the page
-public/             copied to the build as it is: CNAME, favicon and old versions
+public/             copied to the build as it is: CNAME, favicon, badges and old versions
 tests/              Vitest, one file per topic
 scripts/            GitHub activity refresh and version snapshots
 ```

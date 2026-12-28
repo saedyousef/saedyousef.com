@@ -55,6 +55,10 @@ function renderProject(project: Project): HTMLElement {
         article.append(code);
     }
 
+    if (project.images) {
+        article.append(el('div', 'project-images', ...project.images.map(image => Object.assign(el('img'), image))));
+    }
+
     return article;
 }
 

@@ -60,6 +60,7 @@ export interface Project {
     title: string;
     description: string;
     code?: { language: Language; text: string };
+    images?: Array<{ src: string; alt: string; width: number; height: number }>;
     links: Array<{ label: string; href: string }>;
 }
 

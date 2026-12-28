@@ -62,7 +62,10 @@ A list of projects for the Work section and the `work` command.
 | `title` | string | |
 | `description` | string | |
 | `links` | list of `{ "label", "href" }` | Full URLs |
-| `code` | `{ "language", "text" }`, optional | Sample next to the text; without it the text uses the full width |
+| `code` | `{ "language", "text" }`, optional | Sample next to the text |
+| `images` | list of `{ "src", "alt", "width", "height" }`, optional | Shown next to the text instead of `code`; the files are in `public/`, and `src` starts with `./` |
+
+Without `code` and `images`, the text uses the full width.
 
 `code.language` is `php`, `yaml`, `http` or `json`. For another language, add a pattern to `../utils/highlight.ts`.
 

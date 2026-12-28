@@ -10,6 +10,22 @@
         ]
     },
     {
+        "title": "StandWithPalestine",
+        "description": "Badges that show support for Palestine, made for READMEs, websites and profiles.",
+        "images": [
+            { "src": "./badges/StandWithPalestine.svg", "alt": "#StandWithPalestine", "width": 160, "height": 22 },
+            { "src": "./badges/IStandWithPalestine.svg", "alt": "#IStandWithPalestine", "width": 160, "height": 22 },
+            { "src": "./badges/FreePalestine.svg", "alt": "#FreePalestine", "width": 128, "height": 22 },
+            { "src": "./badges/MadeInPalestine.svg", "alt": "#MadeInPalestine", "width": 143, "height": 22 }
+        ],
+        "links": [
+            {
+                "label": "GitHub",
+                "href": "https://github.com/saedyousef/StandWithPalestine"
+            }
+        ]
+    },
+    {
         "title": "PHP n8n Client",
         "description": "Trigger n8n webhooks from PHP and track the workflow runs. It is strongly typed and works with any PSR-18 HTTP client.",
         "code": {
