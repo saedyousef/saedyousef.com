@@ -1,0 +1,65 @@
+# Saed Yousef
+
+> Lead Developer at Awardit DACH. Technical Director at Jordan Offers.
+
+This is the content of https://saedyousef.com as plain text. "I" and "my" mean Saed Yousef, except inside the quotes from other people.
+
+I design backend systems, and I know how to secure them.
+
+I've been working in software engineering for the past decade. My career started with building features and applications, but over time my work moved more toward system design, architecture, technical decision-making, and making systems easier to operate and maintain.
+
+I speak Arabic, English and German.
+
+Today I'm responsible for both technical direction and day-to-day engineering work. I'm still very close to the code and the systems we run, and I enjoy working on problems where engineering has a direct impact on how the business operates.
+
+I care a lot about building systems that are practical, reliable, and understandable. I prefer simple solutions that solve the real problem over complicated designs that look good only on paper.
+
+## Experience
+
+- **Lead Developer, [Awardit DACH](https://www.awardit-solutions.com)** (Feb 2026 to Present, Bruchsal, Germany): I maintain and operate a multi-tenant platform with very high availability at very low cost. I also lead technical planning, RFCs and architecture decisions, fix production issues, and improve CI/CD and automation for internal teams. I also work with the SOC team on security. When a vendor releases a security patch, I have all six of our apps running it in production within 17 minutes.
+- **Technical Director, [Jordan Offers](https://jordanoffers.net)** (Mar 2026 to Present, Amman, Jordan): In my spare time, I look after the technical side of a workshop and online shop for custom signage and handcrafted products. I also built the back office it runs on.
+- **Software Architect, [Joshops](https://joshops.com)** (Apr 2026 to Jul 2026, Remote): Architecture for an ecommerce platform: service boundaries, catalog, ordering and integrations.
+- **Development Team Lead, IPO Solutions** (Aug 2021 to Feb 2026, Weingarten & Bruchsal, Germany): Started as a Software Engineer, then Senior, then Development Team Lead. Cut deployments from about 27 minutes to 7, homepage loading from about 4 seconds to under 500ms, and wasted resource usage by around 35%.
+- **Freelance Software Engineer** (May 2020 to Jun 2021, Remote): APIs, integrations and full-stack PHP applications for clients, deployed on AWS.
+- **Senior Software Engineer, Plexable** (Aug 2019 to Jan 2020, Amman, Jordan): Backend services, APIs and SDKs that connect delivery providers and other external systems.
+- **Software Engineer, Classera** (Jul 2016 to Jul 2019, Amman, Jordan): APIs, integrations, payment gateways and servers for an education platform. Led backend API development for multiple projects.
+
+## Work
+
+- **Jordan Offers Back Office**: The web app that runs a workshop for custom signage and handcrafted products. Employees and management handle every operation and workflow in it. [The shop it runs](https://jordanoffers.net)
+- **PHP n8n Client**: Trigger n8n webhooks from PHP and track the workflow runs. It is strongly typed and works with any PSR-18 HTTP client. [GitHub](https://github.com/php-n8n/client), [Docs](https://php-n8n.com), [Packagist](https://packagist.org/packages/php-n8n/client)
+- **Repository Dispatch**: A GitHub Action that starts a workflow in another repository. [GitHub](https://github.com/saedyousef/repository-dispatch)
+- **Workflow Dispatcher**: Run any GitHub Actions workflow from the browser, with your own inputs and a local history. [Open it](https://workflow-dispatcher.saedyousef.com/), [Source](https://github.com/saedyousef/workflow-dispatcher)
+- **saedyousef.com**: This website: a shell to type in, a snake that eats my GitHub contributions, and all content in JSON files. Built without a framework. [GitHub](https://github.com/saedyousef/saedyousef.com)
+
+## Skills
+
+- Architecture: System design, API design, Database design, Design patterns, Multi-tenancy, High availability, Scalability, Performance, RFCs, Architecture reviews
+- Security: Patch management, Hardening, WAF, SBOMs, Security logging
+- Languages and frameworks: PHP, Laravel, TypeScript, JavaScript, Nuxt, Go, Bash, Sass
+- Cloud and infrastructure: AWS, CloudFormation, DigitalOcean, Docker, Kubernetes, Rancher, Linux, Nginx, Apache
+- CI/CD and automation: GitHub Actions, AWS CodeBuild, AWS CodePipeline, Container registries, n8n, Internal tooling
+- Integrations: REST APIs, Webhooks, SDKs, Payment gateways, Delivery providers, Microsoft Teams
+- Data and search: MySQL, SQLite, Redis, Algolia, Indexing, Query optimization
+- Quality: PHPUnit, Vitest, Code review, Production debugging, Upgrades and migrations
+- Leading teams: Technical planning, Mentoring, Developer onboarding, Documentation, Scrum
+- AI tools: Claude Code, OpenAI Codex, GitHub Copilot, Cursor
+
+## What people say
+
+- "As the team grew he took full responsibility for the new developers and under the most difficult circumstances he kept calm, trained the junior developers, did code review and helped everyone in the team understand the code and the business. This makes him the lead developer of this team in my view. A role he more than earned." (Michael Tils: My team lead for three years at IPO Solutions)
+- "He explains complex ideas clearly, listens actively, and always contributes positively in team discussions." (Mohammad Abulebbeh: Technical Team Lead at Classera)
+- "Saed has also shown that he is very proficient and was always able to meet our deadlines." (Abdullah Abu Sall: My team lead at Classera)
+- "You can always depend on him to take responsibility and get things done." (Abdulrahman Abu Tarboush: Technical Team Lead, worked with me on the same team)
+- "His technical skills, problem-solving ability, and collaborative nature made our projects better." (Obieda Habboush: CTO at PRBC Network, worked with me at Classera)
+
+## Education
+
+- Bachelor of Science in Computer Information Systems, University of Jordan, 2011 to 2015
+
+## Contact
+
+- Email: me@saedyousef.com
+- [Website](https://saedyousef.com)
+- [GitHub](https://github.com/saedyousef)
+- [LinkedIn](https://www.linkedin.com/in/saedyousef)
