@@ -1,7 +1,7 @@
 import type { Plugin } from 'vite';
 import { defineConfig } from 'vitest/config';
-import { portfolio } from './src/data';
-import { createLlmsText } from './src/llms';
+import { portfolio } from './src/data/index.ts';
+import { createLlmsText } from './src/llms.ts';
 
 /** Adds llms.txt to the build and to the dev server. */
 function llmsText(): Plugin {

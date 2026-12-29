@@ -34,11 +34,12 @@ describe('terminal', () => {
         const shell = document.querySelector<HTMLElement>('.tp-shell')!;
 
         expect(text('.tp-start')).toBe('whoami?');
+        expect(text('.tp-hint')).toBe('click me');
         expect(shell.hidden).toBe(true);
 
         start();
         expect(shell.hidden).toBe(false);
-        expect(document.querySelector('.tp-start')).toBeNull();
+        expect(document.querySelector('.tp-start, .tp-hint')).toBeNull();
         expect(document.activeElement).toBe(commandInput());
     });
 

@@ -2,6 +2,8 @@
 
 .terminal {
     position: relative;
+    // Keeps the glow of the button above the page background.
+    isolation: isolate;
 
     a {
         color: var(--bright);
@@ -9,17 +11,55 @@
     }
 }
 
+// Where the light on the border of the button is. Registered, so that it can be animated.
+@property --shine {
+    syntax: '<angle>';
+    inherits: true;
+    initial-value: 0deg;
+}
+
+@keyframes tp-shine {
+    to {
+        --shine: 360deg;
+    }
+}
+
+$light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, transparent 96%);
+
 .tp-start {
+    --fill: #000000;
     @include mixins.plain-button;
-    padding: 0.6rem 1rem;
-    border-radius: 0.375rem;
-    background: var(--text);
-    color: var(--bg);
+    position: relative;
+    padding: 0.6rem 1.1rem;
+    border: 2px solid transparent;
+    border-radius: 0.5rem;
+    // The fill, then the light, then the border that is always there.
+    background:
+        linear-gradient(var(--fill) 0 0) padding-box,
+        $light border-box,
+        linear-gradient(#b4b7bc 0 0) border-box;
+    color: var(--bright);
     font-weight: 600;
-    transition: background 0.2s, color 0.2s, padding 0.2s;
+
+    // The glow that the light throws on the page.
+    &::before {
+        content: '';
+        position: absolute;
+        z-index: -1;
+        inset: -4px;
+        border-radius: 0.75rem;
+        background: $light;
+        filter: blur(9px);
+        opacity: 0.75;
+    }
+
+    @include mixins.motion {
+        animation: tp-shine 3s linear infinite;
+    }
 
     &:hover {
-        background: var(--bright);
+        --fill: var(--bright);
+        color: var(--bg);
     }
 
     &.starting {
@@ -27,6 +67,65 @@
         background: var(--surface);
         color: var(--muted);
         cursor: default;
+        animation: none;
+
+        &::before {
+            display: none;
+        }
+    }
+}
+
+// Takes no room of its own, it stays where the text would go on after the button.
+.tp-hint {
+    position: absolute;
+    display: inline-flex;
+    margin: -0.35rem 0 0 0.6rem;
+    color: var(--bright);
+    cursor: pointer;
+    white-space: nowrap;
+
+    svg {
+        flex-shrink: 0;
+        fill: none;
+        stroke: currentColor;
+        stroke-width: 2;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+    }
+}
+
+.tp-hint-text {
+    margin: 0.1rem 0 0 0.4rem;
+    transform: rotate(-4deg);
+}
+
+// The words, then the line, then its head.
+@include mixins.motion {
+    .tp-hint-text {
+        animation: tp-appear 0.3s 0.5s backwards;
+    }
+
+    .tp-hint-line,
+    .tp-hint-head {
+        stroke-dasharray: 1 2;
+        animation: tp-draw 0.9s 0.7s ease-in-out backwards;
+    }
+
+    .tp-hint-head {
+        animation-duration: 0.25s;
+        animation-delay: 1.55s;
+    }
+}
+
+@keyframes tp-appear {
+    from {
+        opacity: 0;
+    }
+}
+
+@keyframes tp-draw {
+    from {
+        stroke-dashoffset: 1.02;
     }
 }
 

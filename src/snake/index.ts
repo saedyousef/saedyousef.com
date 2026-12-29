@@ -1,17 +1,11 @@
 import type { ContributionDay, GitHubContributionCalendar } from '../types';
-import { el, prefersStill } from '../utils/dom';
+import { el, prefersStill, svg } from '../utils/dom';
 import { planSnake, ROWS, type Cell } from './plan';
 
 const CELL = 8;
 const PITCH = 11;
 const CELLS_PER_SECOND = 13;
 const REFILL_SECONDS = 1.6;
-
-function svg<K extends keyof SVGElementTagNameMap>(tag: K, attributes: Record<string, string | number>): SVGElementTagNameMap[K] {
-    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
-    Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, String(value)));
-    return element;
-}
 
 function weekday(day: ContributionDay): number {
     return new Date(`${day.date}T00:00:00Z`).getUTCDay();

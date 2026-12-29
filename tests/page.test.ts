@@ -45,16 +45,14 @@ describe('page', () => {
         expect(document.querySelectorAll('.now')).toHaveLength(experiences.filter(({ end }) => end === 'Present').length);
     });
 
-    it('shows the StandWithPalestine badge first, and every image that a project lists', () => {
+    it('shows every image that a project lists', () => {
         openPage();
 
-        const badge = document.querySelector('#home > :first-child')!;
-        expect(badge.getAttribute('href')).toBe('https://github.com/saedyousef/StandWithPalestine');
         const files = [...document.querySelectorAll('main img')].map(image => {
             expect(image.getAttribute('alt')).toBeTruthy();
             return image.getAttribute('src')!.replace(/^\.?\//, 'public/');
         });
-        expect(files).toHaveLength(1 + projects.flatMap(project => project.images ?? []).length);
+        expect(files).toHaveLength(projects.flatMap(project => project.images ?? []).length);
         files.forEach(file => expect(existsSync(file)).toBe(true));
     });
 

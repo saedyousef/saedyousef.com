@@ -1,11 +1,24 @@
 import type { PortfolioData } from '../types';
-import { el, prefersStill } from '../utils/dom';
+import { el, prefersStill, svg } from '../utils/dom';
 import { createSpinner, pause, TIMING } from './animation';
 import { createCommands, renderRow, type Command } from './commands';
 
 const WELCOME = 'This is an interactive shell. Type a command, or pick one below.';
 
 const SHORTCUTS = [['/', 'type'], ['Tab', 'complete'], ['↑', 'history'], ['Ctrl+L', 'clear']];
+
+/** A hand-drawn arrow with a loop, from the words to the button on their left. */
+function createHint(): HTMLElement {
+    const arrow = svg(
+        'svg', { viewBox: '0 0 104 52', width: 104, height: 52 },
+        svg('path', { class: 'tp-hint-line', pathLength: 1, d: 'M100 12C84 2 62 6 55 22C49 37 63 46 70 36C77 25 60 16 42 21C27 25 16 30 6 35' }),
+        svg('path', { class: 'tp-hint-head', pathLength: 1, d: 'M15 23L5 35.5L20 39' })
+    );
+    const hint = el('span', 'tp-hint', arrow, el('span', 'tp-hint-text', 'click me'));
+    // Only for the eye: the button says the same to a screen reader.
+    hint.setAttribute('aria-hidden', 'true');
+    return hint;
+}
 
 function prompt(): HTMLElement {
     return el('span', 'tp-prompt', '$ ');
@@ -191,6 +204,8 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
     const startButton = el('button', 'tp-start', 'whoami?');
     startButton.type = 'button';
     startButton.addEventListener('click', () => void start());
+    const hint = createHint();
+    hint.addEventListener('click', () => void start());
 
     let starting = false;
 
@@ -199,6 +214,7 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
             return;
         }
         starting = true;
+        hint.remove();
 
         if (prefersStill()) {
             shell.hidden = false;
@@ -269,5 +285,5 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
         bar.inert = false;
     }
 
-    container.replaceChildren(startButton, shell);
+    container.replaceChildren(startButton, hint, shell);
 }

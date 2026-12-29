@@ -13,6 +13,17 @@ export function el<K extends keyof HTMLElementTagNameMap>(
     return element;
 }
 
+export function svg<K extends keyof SVGElementTagNameMap>(
+    tag: K,
+    attributes: Record<string, string | number>,
+    ...children: SVGElement[]
+): SVGElementTagNameMap[K] {
+    const element = document.createElementNS('http://www.w3.org/2000/svg', tag);
+    Object.entries(attributes).forEach(([name, value]) => element.setAttribute(name, String(value)));
+    element.append(...children);
+    return element;
+}
+
 export function link(label: string, href: string, className = ''): HTMLAnchorElement {
     const anchor = el('a', className, label);
     anchor.href = href;
