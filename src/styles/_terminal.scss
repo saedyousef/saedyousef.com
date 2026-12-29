@@ -2,6 +2,8 @@
 
 .terminal {
     position: relative;
+    // More than there is above it, so that the page scrolls all the way up.
+    scroll-margin-top: 20rem;
     // Keeps the glow of the button above the page background.
     isolation: isolate;
 
@@ -150,7 +152,7 @@ $light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, 
 // No window around it: the shell sits on the page like the rest of the text.
 .tp-screen {
     position: relative;
-    height: 22rem;
+    height: 23.5rem;
     outline: 0;
     overflow-y: auto;
     cursor: text;
@@ -161,6 +163,11 @@ $light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, 
     @include mixins.phone {
         height: 32rem;
         font-size: 0.8rem;
+    }
+
+    // Only as high as the prompt, until the next command.
+    &.cleared {
+        height: auto;
     }
 }
 
@@ -240,6 +247,33 @@ $light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, 
 
 .tp-progress-state {
     min-width: 7ch;
+}
+
+.tp-live {
+    color: var(--live);
+}
+
+.tp-game {
+    margin-top: 0.5rem;
+    outline: none;
+    cursor: default;
+    user-select: none;
+
+    .calendar {
+        max-width: none;
+        transition: opacity 0.2s;
+    }
+
+    // Instead of a frame: it is only bright while the keys go to the game.
+    &:not(:focus) .calendar {
+        opacity: 0.45;
+    }
+
+    // Swiping steers instead of scrolling, also a bit above and below the calendar.
+    @include mixins.touch {
+        padding-block: 3rem;
+        touch-action: none;
+    }
 }
 
 .tp-prompt {

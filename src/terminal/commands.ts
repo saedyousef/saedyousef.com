@@ -1,17 +1,24 @@
+import { createBoard, type Result } from '../snake/play';
 import type { PortfolioData } from '../types';
 import { el, joined, link, prefersStill } from '../utils/dom';
 import { createSpinner, openSection, pause } from './animation';
 import { playPatch } from './patch';
+import type { Secrets } from './secrets';
 
-export type Row = [label: string, ...value: Array<Node | string>];
+export type Row = [label: Node | string, ...value: Array<Node | string>];
 
 /** Adds rows to the screen and returns their elements. */
 export type Print = (...rows: Row[]) => HTMLElement[];
 
 export interface Command {
     help: string;
-    /** Either returns its output, or prints it step by step; the prompt comes back when it is done. */
-    run: (print: Print) => Row[] | Promise<void> | void;
+    /** Has a button below the screen: only what the page does not show anyway. */
+    button?: true;
+    /**
+     * Returns its output, or a promise when it prints step by step and the prompt has to wait for it,
+     * or a function that stops it when it goes on while the prompt is there.
+     */
+    run: (print: Print) => Row[] | Promise<void> | (() => void) | void;
 }
 
 /** A command inside the text that can be clicked instead of typed. */
@@ -41,8 +48,57 @@ export function whoami({ profile, education, recommendations }: PortfolioData): 
     ];
 }
 
-export function createCommands(data: PortfolioData, references: HTMLElement | null): Record<string, Command> {
+const PHONE_WEEKS = 26;
+
+/** Lets the visitor play. On a phone it is only half a year, or the cells would be too small. */
+function playSnake({ github }: PortfolioData, best: { eaten: number }, print: Print): (() => void) | void {
+    const matches = (query: string): boolean => window.matchMedia?.(query).matches ?? false;
+    const small = matches('(max-width: 760px)');
+    const touch = matches('(pointer: coarse)');
+    const calendar = small ? { ...github, weeks: github.weeks.slice(-PHONE_WEEKS) } : github;
+
+    if (!calendar.weeks.length) {
+        print(['', 'There is nothing to eat today.']);
+        return;
+    }
+
+    const showResult = ({ eaten, total, state }: Result): void => {
+        const number = (value: number): string => value.toLocaleString('en');
+        const time = small ? 'half a year' : 'a year';
+        const again = runButton('snake');
+        print(
+            ['', el('span', 'tp-strong', state === 'full'
+                ? `You ate all ${number(total)} contributions. They took me ${time}.`
+                : `You ate ${number(eaten)} of my ${number(total)} contributions. They took me ${time}.`)],
+            ['', ...(best.eaten > 0 ? [eaten > best.eaten ? 'That is your new best. ' : `Your best is ${number(best.eaten)}. `] : []), 'Run ', again, ' to play again.']
+        );
+        best.eaten = Math.max(best.eaten, eaten);
+        if (!touch) {
+            again.focus({ preventScroll: true });
+            // Whoever is still steering when it ends should not scroll the page away.
+            const ended = performance.now();
+            again.addEventListener('keydown', event => {
+                if (event.key.startsWith('Arrow') && performance.now() - ended < 1000) {
+                    event.preventDefault();
+                }
+            });
+        }
+    };
+
+    const { element, stop } = createBoard(calendar, best.eaten, showResult);
+    print(
+        ['', touch
+            ? 'Swipe over the calendar to steer. Eat as much as you can, and do not bite yourself.'
+            : 'Steer with the arrow keys or WASD, M is for sound, stop with Esc. Eat as much as you can, and do not bite yourself.'],
+        ['', element]
+    );
+    element.focus({ preventScroll: true });
+    return stop;
+}
+
+export function createCommands(data: PortfolioData, references: HTMLElement | null, secrets: Secrets): Record<string, Command> {
     const { profile, experiences, skills, projects, recommendations } = data;
+    const best = { eaten: 0 };
     const commands: Record<string, Command> = {
         whoami: {
             help: 'who I am, in short',
@@ -50,6 +106,7 @@ export function createCommands(data: PortfolioData, references: HTMLElement | nu
         },
         about: {
             help: 'more about how I work',
+            button: true,
             run: () => profile.more.map((paragraph): Row => ['', paragraph])
         },
         experience: {
@@ -73,10 +130,17 @@ export function createCommands(data: PortfolioData, references: HTMLElement | nu
         },
         patch: {
             help: `${profile.patch.apps} apps, ${profile.patch.minutes} minutes`,
+            button: true,
             run: print => playPatch(profile.patch, print)
+        },
+        snake: {
+            help: 'eat my GitHub contributions',
+            button: true,
+            run: print => playSnake(data, best, print)
         },
         references: {
             help: 'what people say about me',
+            button: true,
             run: print => {
                 const result: Row = ['', `${recommendations.length} references, right below.`];
                 if (references?.hidden && !prefersStill()) {
@@ -97,10 +161,11 @@ export function createCommands(data: PortfolioData, references: HTMLElement | nu
         },
         help: {
             help: 'this list',
+            button: true,
             run: () => [
-                ...Object.entries(commands).map(([name, command]): Row => [name, command.help]),
-                ['clear', 'empty the screen'],
-                ['', 'There are a few more. Developers tend to find them.']
+                ...Object.entries(commands).map(([name, command]): Row => [runButton(name), command.help]),
+                [runButton('clear'), 'empty the screen (Ctrl+L)'],
+                ['', `There are a few more. ${secrets.progress()}.`]
             ]
         }
     };

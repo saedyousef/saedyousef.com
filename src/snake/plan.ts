@@ -1,5 +1,4 @@
-/** The calendar has one row per weekday. */
-export const ROWS = 7;
+import { ROWS } from './calendar';
 
 const START_LENGTH = 4;
 const GROWTH = 36;

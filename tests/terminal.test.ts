@@ -46,14 +46,13 @@ describe('terminal', () => {
     it('opens with a short profile', () => {
         profile.about.forEach(paragraph => expect(text('.tp-lines')).toContain(paragraph));
         expect(text('.tp-lines')).toContain(education[0].institution);
-        expect(text('.tp-run.active')).toBe('whoami');
     });
 
     it('answers every command that help lists', () => {
         run('help');
         const names = [...document.querySelectorAll('.tp-lines .tp-command ~ .tp-command ~ .tp-line .tp-label')]
             .map(label => label.textContent);
-        expect(names).toEqual(['whoami', 'about', 'experience', 'work', 'skills', 'patch', 'references', 'contact', 'help', 'clear']);
+        expect(names).toEqual(['whoami', 'about', 'experience', 'work', 'skills', 'patch', 'snake', 'references', 'contact', 'help', 'clear']);
 
         names.filter(name => name !== 'clear').forEach(name => {
             run('clear');
@@ -64,11 +63,17 @@ describe('terminal', () => {
     });
 
     it('ignores case and spaces, and clears the screen', () => {
+        const screen = document.querySelector('.tp-screen')!;
         run('  Work ');
         expect(text('.tp-lines')).toContain('PHP n8n Client');
-        expect(text('.tp-run.active')).toBe('work');
+        run(' ABOUT');
+        expect(text('.tp-run.active')).toBe('about');
         run('clear');
         expect(text('.tp-lines')).toBe('');
+        expect(document.querySelector('.tp-run.active')).toBeNull();
+        expect(screen.classList).toContain('cleared');
+        run('work');
+        expect(screen.classList).not.toContain('cleared');
     });
 
     it('prints unknown input as text and points to help', () => {
@@ -119,31 +124,81 @@ describe('terminal', () => {
         expect(claim).toContain(`within ${minutes} minutes`);
     });
 
-    it('answers the commands that developers try', () => {
+    it('answers and counts the commands that no list mentions', () => {
         const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+        run('help');
+        expect(text('.tp-lines')).toContain('0 of 5 secrets found');
+        expect(text('.tp-lines')).not.toMatch(/sudo|vim|emacs/);
+
         run('sudo hire saed');
         expect(click).toHaveBeenCalledOnce();
         expect(text('.tp-lines')).toContain(`Permission granted. Opening your mail app. If nothing happens, write to ${profile.contact.email}.`);
 
-        ['sudo su', 'rm -rf /', 'vim', 'exit'].forEach(run);
-        expect(click).toHaveBeenCalledOnce();
-        expect(text('.tp-lines')).toContain('You are not root here');
+        ['sudo su', 'rm -rf /', 'rm -rf /', 'vim'].forEach(run);
         expect(text('.tp-lines')).toContain('Nice try');
-        expect(text('.tp-lines')).not.toContain('command not found');
+        expect(text('.tp-lines')).toContain('4 of 5 secrets found');
+        expect(text('.tp-lines')).not.toContain('That was all of them');
 
-        run('help');
-        expect(text('.tp-lines')).not.toContain('emacs');
+        run('exit');
+        expect(text('.tp-lines')).toContain('5 of 5 secrets found');
+        expect(text('.tp-lines')).toContain('That was all of them');
+        expect(text('.tp-lines')).not.toContain('command not found');
+        expect(click).toHaveBeenCalledOnce();
     });
 
-    it('runs commands from the buttons', () => {
-        [...document.querySelectorAll<HTMLButtonElement>('.tp-run')].find(button => button.textContent === 'contact')!.click();
+    it('lets visitors play the snake with the keyboard', () => {
+        vi.useFakeTimers();
+        const key = (name: string): void => {
+            document.querySelector('.tp-game:last-of-type')!.dispatchEvent(new KeyboardEvent('keydown', { key: name, bubbles: true, cancelable: true }));
+        };
+        run('clear');
+        run('snake');
+        expect(document.activeElement?.className).toBe('tp-game');
+        const head = (): string => document.querySelector('.day.head')!.getAttribute('x')!;
+        const start = head();
+
+        vi.advanceTimersByTime(1000);
+        expect(head()).toBe(start);
+        key('ArrowRight');
+        vi.advanceTimersByTime(1000);
+        expect(Number(head())).toBeGreaterThan(Number(start));
+
+        key('Escape');
+        const stopped = head();
+        vi.advanceTimersByTime(1000);
+        expect(head()).toBe(stopped);
+        expect(text('.tp-lines')).toMatch(/You ate [\d,]+ of my [\d,]+ contributions/);
+        expect(document.activeElement?.textContent).toBe('snake');
+        vi.useRealTimers();
+    });
+
+    it('stops the game without a result when another command runs', () => {
+        run('snake');
+        run('contact');
+        expect(text('.tp-lines')).not.toContain('You ate');
         expect(text('.tp-lines')).toContain('github.com/saedyousef');
     });
 
-    it('says that it is interactive and offers every command', () => {
+    it('opens with the game from the activity section', async () => {
+        openPage();
+        Element.prototype.scrollIntoView = vi.fn();
+        [...document.querySelectorAll<HTMLButtonElement>('#activity button')].find(button => button.textContent === 'play it yourself')!.click();
+        await vi.waitFor(() => expect(document.querySelector('.tp-game')).not.toBeNull());
+        expect(document.querySelector<HTMLElement>('.tp-shell')?.hidden).toBe(false);
+        expect(document.querySelector('.tp-start, .tp-hint')).toBeNull();
+        profile.about.forEach(paragraph => expect(text('.tp-lines')).toContain(paragraph));
+    });
+
+    it('runs commands from the buttons and from the list in help', () => {
+        [...document.querySelectorAll<HTMLButtonElement>('.tp-run')].find(button => button.textContent === 'help')!.click();
+        [...document.querySelectorAll<HTMLButtonElement>('.tp-lines button')].find(button => button.textContent === 'contact')!.click();
+        expect(text('.tp-lines')).toContain('github.com/saedyousef');
+    });
+
+    it('says that it is interactive and offers what the page does not show', () => {
         expect(text('.tp-lines')).toContain('This is an interactive shell');
         expect([...document.querySelectorAll('.tp-run')].map(button => button.textContent))
-            .toEqual(['whoami', 'about', 'experience', 'work', 'skills', 'patch', 'references', 'contact', 'help']);
+            .toEqual(['about', 'patch', 'snake', 'references', 'help']);
     });
 
     it('supports the shortcuts it shows', () => {

@@ -27,6 +27,17 @@ $levels: (
     &.eaten {
         fill: $empty;
     }
+
+    // Only in the game; without a transition, or the snake would leave a trail.
+    &.body {
+        fill: var(--live);
+        transition: none;
+    }
+
+    &.head {
+        fill: var(--bright);
+        transition: none;
+    }
 }
 
 .snake {

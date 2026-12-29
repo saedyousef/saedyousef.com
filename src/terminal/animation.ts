@@ -27,6 +27,28 @@ export function createSpinner(): { element: HTMLElement; stop: () => void } {
     };
 }
 
+/** Scrolls to an element and waits until the page stands still. */
+export async function scrollTo(element: HTMLElement): Promise<void> {
+    element.scrollIntoView({ block: 'start' });
+    let before: number | undefined;
+    let top: number | undefined;
+    do {
+        before = top;
+        await pause(120);
+        top = element.getBoundingClientRect().top;
+    } while (top !== before);
+}
+
+/** Changes the height of an element smoothly instead of at once. */
+export function resize(element: HTMLElement, change: () => void): void {
+    const before = element.offsetHeight;
+    change();
+    const after = element.offsetHeight;
+    if (before !== after && !prefersStill()) {
+        element.animate([{ height: `${before}px`, overflow: 'hidden' }, { height: `${after}px`, overflow: 'hidden' }], { ...TIMING, duration: 350 });
+    }
+}
+
 /** Shows the output one line of text after the other, like a terminal does, and the prompt last. */
 export function printLineByLine(output: HTMLElement[], prompt: HTMLElement): void {
     if (prefersStill()) {

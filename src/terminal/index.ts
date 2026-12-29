@@ -1,12 +1,12 @@
 import type { PortfolioData } from '../types';
 import { el, prefersStill, svg } from '../utils/dom';
-import { createSpinner, pause, printLineByLine, TIMING } from './animation';
+import { createSpinner, pause, printLineByLine, resize, scrollTo, TIMING } from './animation';
 import { createCommands, renderRow, whoami, type Print } from './commands';
-import { tellJoke } from './jokes';
+import { createSecrets } from './secrets';
 
 const WELCOME = 'This is an interactive shell. Type a command, or pick one below.';
 
-const SHORTCUTS = [['/', 'type'], ['Tab', 'complete'], ['↑', 'history'], ['Ctrl+L', 'clear']];
+const SHORTCUTS = [['/', 'type'], ['Tab', 'complete'], ['↑', 'history']];
 
 /** A hand-drawn arrow with a loop, from the words to the button on their left. */
 function createHint(): HTMLElement {
@@ -29,12 +29,19 @@ function promptLine(command: string): HTMLElement {
     return el('div', 'tp-command', prompt(), command);
 }
 
-export function renderTerminal(container: HTMLElement, data: PortfolioData, references: HTMLElement | null): void {
-    const commands = createCommands(data, references);
+export interface Shell {
+    /** Goes to the shell, starts it if nobody has yet, and types a command into it. */
+    open: (command: string) => Promise<void>;
+}
+
+export function renderTerminal(container: HTMLElement, data: PortfolioData, references: HTMLElement | null): Shell {
+    const secrets = createSecrets(data.profile.contact.email);
+    const commands = createCommands(data, references, secrets);
     const names = [...Object.keys(commands), 'clear'];
     const history: string[] = [];
     let historyIndex = 0;
     let busy = false;
+    let stopCurrent: (() => void) | undefined;
 
     const lines = el('div', 'tp-lines');
     lines.setAttribute('role', 'log');
@@ -51,7 +58,7 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
     const form = el('form', 'tp-form', prompt(), el('span', 'tp-cursor'), input);
     const screen = el('div', 'tp-screen', lines, form);
 
-    const buttons = Object.keys(commands).map(name => {
+    const buttons = Object.keys(commands).filter(name => commands[name].button).map(name => {
         const button = el('button', 'tp-run', name);
         button.type = 'button';
         button.addEventListener('click', () => execute(name));
@@ -63,8 +70,13 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
     }
 
     function clear(): void {
-        lines.replaceChildren();
-        form.style.marginBottom = '';
+        stopCurrent?.();
+        stopCurrent = undefined;
+        resize(screen, () => {
+            lines.replaceChildren();
+            form.style.marginBottom = '';
+            screen.classList.add('cleared');
+        });
         markCurrent('');
     }
 
@@ -79,6 +91,8 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
         if (busy) {
             return;
         }
+        stopCurrent?.();
+        stopCurrent = undefined;
 
         const name = raw.trim().toLowerCase();
 
@@ -94,6 +108,7 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
         }
 
         markCurrent(name);
+        resize(screen, () => screen.classList.remove('cleared'));
 
         const echo = promptLine(raw.trim());
         const print: Print = (...rows) => {
@@ -110,10 +125,12 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
                 void waitFor(output, echo);
                 return;
             }
-            if (output) {
+            if (typeof output === 'function') {
+                stopCurrent = output;
+            } else if (output) {
                 printLineByLine(print(...output), form);
             }
-        } else if (name && !tellJoke(name, print, data.profile.contact.email)) {
+        } else if (name && !secrets.answer(name, print)) {
             print(['', `${name}: command not found. Type help to see what works.`]);
         }
 
@@ -166,7 +183,7 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
         }
 
         const selecting = !getSelection()?.isCollapsed;
-        if (!selecting && !(event.target as Element).closest('a')) {
+        if (!selecting && !(event.target as Element).closest('a, .tp-game')) {
             input.focus({ preventScroll: true });
         }
     });
@@ -188,7 +205,6 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
         promptLine('whoami'),
         ...whoami(data).map(renderRow)
     );
-    markCurrent('whoami');
 
     const bar = el(
         'div', 'tp-bar',
@@ -205,13 +221,14 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
     const hint = createHint();
     hint.addEventListener('click', () => void start());
 
-    let starting = false;
+    let started: Promise<void> | undefined;
 
-    async function start(): Promise<void> {
-        if (starting) {
-            return;
-        }
-        starting = true;
+    function start(): Promise<void> {
+        started ??= openShell();
+        return started;
+    }
+
+    async function openShell(): Promise<void> {
         hint.remove();
 
         if (prefersStill()) {
@@ -284,4 +301,34 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
     }
 
     container.replaceChildren(startButton, hint, shell);
+
+    let opening = false;
+
+    return {
+        async open(command) {
+            if (opening) {
+                return;
+            }
+            opening = true;
+
+            if (prefersStill()) {
+                container.scrollIntoView({ block: 'start' });
+                await start();
+            } else {
+                await scrollTo(container);
+                await start();
+                if (!busy) {
+                    // Typed out, so that it is clear how to get here the next time.
+                    for (let length = 1; length <= command.length; length++) {
+                        input.value = command.slice(0, length);
+                        await pause(80);
+                    }
+                    await pause(250);
+                }
+            }
+
+            execute(command);
+            opening = false;
+        }
+    };
 }

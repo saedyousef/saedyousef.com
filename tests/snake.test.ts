@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 import { portfolio } from '../src/data';
 import { planSnake } from '../src/snake/plan';
+import { createGame } from '../src/snake/rules';
 
 describe('snake', () => {
     const weeks = portfolio.github.weeks.map(week => {
@@ -39,5 +40,51 @@ describe('snake', () => {
                 .some(part => part.join() === cell.join()));
             expect(crossings).toHaveLength(0);
         });
+    });
+});
+
+describe('snake game', () => {
+    const field = (columns: number, value: (column: number, row: number) => number): number[][] =>
+        Array.from({ length: columns }, (_, column) => Array.from({ length: 7 }, (_, row) => value(column, row)));
+
+    it('comes back on the other side', () => {
+        const game = createGame(field(6, () => 0).map((week, column) => column === 0 ? [9, ...week.slice(1)] : week));
+        expect(game.body).toEqual(['3,3', '2,3', '1,3', '0,3']);
+        [1, 2, 3].forEach(() => game.step());
+        expect(game.body[0]).toBe('0,3');
+        game.turn('up');
+        [1, 2, 3].forEach(() => game.step());
+        expect(game.body[0]).toBe('0,0');
+        expect(game.state).toBe('full');
+    });
+
+    it('cannot turn back, and keeps two quick turns', () => {
+        const game = createGame(field(10, (column, row) => column === 9 && row === 0 ? 1 : 0));
+        game.turn('left');
+        game.step();
+        expect(game.body[0]).toBe('4,3');
+        game.turn('up');
+        game.turn('left');
+        game.turn('down');
+        [1, 2, 3].forEach(() => game.step());
+        expect(game.body[0]).toBe('2,2');
+        expect(game.state).toBe('playing');
+    });
+
+    it('grows with what it eats, and ends when it bites itself', () => {
+        const game = createGame(field(20, column => column >= 4 ? 5 : 0));
+        for (let index = 0; index < 8; index++) {
+            game.step();
+        }
+        expect(game.eaten).toBe(40);
+        expect(game.body.length).toBeGreaterThan(4);
+        (['down', 'left', 'up'] as const).forEach(direction => {
+            game.turn(direction);
+            game.step();
+        });
+        expect(game.state).toBe('bitten');
+        const { eaten } = game;
+        game.step();
+        expect(game.eaten).toBe(eaten);
     });
 });

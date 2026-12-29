@@ -1,39 +1,33 @@
 import type { ContributionDay, GitHubContributionCalendar } from '../types';
 import { el, prefersStill, svg } from '../utils/dom';
-import { planSnake, ROWS, type Cell } from './plan';
+import { CELL, daysByWeek, drawCalendar, drawDay, PITCH } from './calendar';
+import { planSnake, type Cell } from './plan';
 
-const CELL = 8;
-const PITCH = 11;
 const CELLS_PER_SECOND = 13;
 const REFILL_SECONDS = 1.6;
 
-function weekday(day: ContributionDay): number {
-    return new Date(`${day.date}T00:00:00Z`).getUTCDay();
-}
-
 /** The contribution calendar, with a snake that eats it and grows. */
-export function renderSnake(github: GitHubContributionCalendar, describe: (day: ContributionDay) => string, label: string): HTMLElement {
-    const columns = github.weeks.length;
-    const counts = github.weeks.map(() => new Array<number>(ROWS).fill(0));
+export function renderSnake(
+    github: GitHubContributionCalendar,
+    describe: (day: ContributionDay) => string,
+    label: string,
+    onPlay: () => void
+): HTMLElement {
+    const weeks = daysByWeek(github);
+    const columns = weeks.length;
+    const counts = weeks.map(week => week.map(day => day?.contributionCount ?? 0));
     const cells = new Map<string, SVGRectElement>();
-    const picture = svg('svg', {
-        class: 'calendar',
-        viewBox: `0 0 ${columns * PITCH - (PITCH - CELL)} ${ROWS * PITCH - (PITCH - CELL)}`,
-        role: 'img',
-        'aria-label': label
-    });
+    const picture = drawCalendar(columns, { role: 'img', 'aria-label': label });
 
-    github.weeks.forEach((week, column) => week.contributionDays.forEach(day => {
-        const row = weekday(day);
-        const cell = svg('rect', {
-            class: 'day', x: column * PITCH, y: row * PITCH, width: CELL, height: CELL, rx: 1.5, 'data-level': day.contributionLevel
-        });
-        const title = svg('title', {});
-        title.textContent = describe(day);
-        cell.append(title);
-        counts[column][row] = day.contributionCount;
-        cells.set(`${column},${row}`, cell);
-        picture.append(cell);
+    weeks.forEach((week, column) => week.forEach((day, row) => {
+        if (day) {
+            const cell = drawDay(column, row, day);
+            const title = svg('title', {});
+            title.textContent = describe(day);
+            cell.append(title);
+            cells.set(`${column},${row}`, cell);
+            picture.append(cell);
+        }
     }));
 
     const body = svg('polyline', { class: 'snake', 'stroke-width': CELL });
@@ -162,5 +156,9 @@ export function renderSnake(github: GitHubContributionCalendar, describe: (day: 
     showScore();
     update();
 
-    return el('div', 'snake-game', picture as unknown as HTMLElement, el('p', 'snake-score', score, ' ', toggle));
+    const play = el('button', 'text-button', 'play it yourself');
+    play.type = 'button';
+    play.addEventListener('click', onPlay);
+
+    return el('div', '', picture, el('p', 'snake-score', score, ' ', toggle, ' ', play));
 }

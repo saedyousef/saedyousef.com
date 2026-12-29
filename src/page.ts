@@ -70,7 +70,7 @@ function describeDay(day: ContributionDay): string {
     return `${day.contributionCount} contribution${day.contributionCount === 1 ? '' : 's'} on ${formatDate(day.date)}`;
 }
 
-function renderActivity(github: PortfolioData['github']): void {
+function renderActivity(github: PortfolioData['github'], onPlay: () => void): void {
     const section = document.querySelector<HTMLElement>('#activity');
     const latest = github.weeks.at(-1)?.contributionDays.at(-1);
 
@@ -84,7 +84,7 @@ function renderActivity(github: PortfolioData['github']): void {
 
     fill('#activity .section-body', row(
         [el('p', '', count), el('p', '', period)],
-        renderSnake(github, describeDay, `${count} ${period}`)
+        renderSnake(github, describeDay, `${count} ${period}`, onPlay)
     ));
 }
 
@@ -95,9 +95,7 @@ export function renderPage(data: PortfolioData): void {
     document.title = `${profile.name}, ${profile.title}`;
     fill('h1', profile.name);
     fill('.intro', profile.subtitle);
-    if (terminal) {
-        renderTerminal(terminal, data, document.querySelector('#references'));
-    }
+    const shell = terminal && renderTerminal(terminal, data, document.querySelector('#references'));
 
     fill('#experience .section-body', ...experiences.map(renderRole));
     fill(
@@ -107,7 +105,7 @@ export function renderPage(data: PortfolioData): void {
     );
     fill('#work .section-body', ...projects.map(renderProject));
     fill('#skills .section-body', ...Object.entries(skills.skills).map(([group, items]) => row([group], items.join(', '))));
-    renderActivity(github);
+    renderActivity(github, () => void shell?.open('snake'));
     fill(
         '#contact .section-body',
         el('p', 'email', link(profile.contact.email, `mailto:${profile.contact.email}`)),
