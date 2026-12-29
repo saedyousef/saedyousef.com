@@ -18,6 +18,7 @@ An object.
 | `subtitle` | string | Line below the name |
 | `about` | string[] | Paragraphs that `whoami` prints; the first one is bold |
 | `more` | string[] | Paragraphs that `about` prints |
+| `patch.apps`, `patch.minutes` | number | What the `patch` command replays; keep it in line with the text in `experiences.json` |
 | `contact.email` | string | Contact section and the `contact` command |
 | `contact.github` | string | Full URL |
 | `contact.linkedin` | string | Full URL without a slash at the end; the link to the recommendations is built from it |

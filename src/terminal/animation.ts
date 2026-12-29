@@ -5,6 +5,8 @@ const SPINNER = '⠋⠙⠹⠸⠼⠴⠦⠧⠇⠏';
 
 export const TIMING = { duration: 550, easing: 'cubic-bezier(0.3, 0, 0.1, 1)' };
 
+const LINE_TIME = 45;
+
 export const pause = (ms: number): Promise<void> => new Promise(resolve => setTimeout(resolve, ms));
 
 export function createSpinner(): { element: HTMLElement; stop: () => void } {
@@ -23,6 +25,25 @@ export function createSpinner(): { element: HTMLElement; stop: () => void } {
             element.remove();
         }
     };
+}
+
+/** Shows the output one line of text after the other, like a terminal does, and the prompt last. */
+export function printLineByLine(output: HTMLElement[], prompt: HTMLElement): void {
+    if (prefersStill()) {
+        return;
+    }
+
+    let delay = 0;
+    for (const element of output) {
+        const count = Math.max(1, Math.round(element.offsetHeight / parseFloat(getComputedStyle(element).lineHeight)));
+        const duration = count * LINE_TIME;
+        element.animate(
+            [{ clipPath: 'inset(0 0 100% 0)' }, { clipPath: 'inset(0 0 0 0)' }],
+            { duration, delay, easing: `steps(${count})`, fill: 'backwards' }
+        );
+        delay += duration;
+    }
+    prompt.animate([{ opacity: 0 }, { opacity: 0 }], { duration: delay });
 }
 
 /** Opens a hidden section, scrolls to it, and shows its rows one by one while the spinner sits in its title. */

@@ -6,6 +6,7 @@ export interface ProfileData {
     subtitle: string;
     about: string[];
     more: string[];
+    patch: { apps: number; minutes: number };
     contact: {
         email: string;
         github: string;

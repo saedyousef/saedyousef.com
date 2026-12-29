@@ -46,7 +46,7 @@ src/
   types.ts          shapes of the data
   llms.ts           writes llms.txt, the page as plain text for AI assistants
   data/             all content, as JSON
-  terminal/         the shell: commands and animations
+  terminal/         the shell: commands, animations and a few hidden jokes
   snake/            the contribution calendar and the snake's route
   utils/            DOM helpers and the code highlighter
   styles/           SCSS, one partial per part of the page

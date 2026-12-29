@@ -11,6 +11,10 @@
         "Today I'm responsible for both technical direction and day-to-day engineering work. I'm still very close to the code and the systems we run, and I enjoy working on problems where engineering has a direct impact on how the business operates.",
         "I care a lot about building systems that are practical, reliable, and understandable. I prefer simple solutions that solve the real problem over complicated designs that look good only on paper."
     ],
+    "patch": {
+        "apps": 6,
+        "minutes": 17
+    },
     "contact": {
         "email": "me@saedyousef.com",
         "github": "https://github.com/saedyousef",

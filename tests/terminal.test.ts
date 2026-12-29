@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 import { portfolio } from '../src/data';
 import { openPage, text } from './helpers';
 
@@ -53,7 +53,7 @@ describe('terminal', () => {
         run('help');
         const names = [...document.querySelectorAll('.tp-lines .tp-command ~ .tp-command ~ .tp-line .tp-label')]
             .map(label => label.textContent);
-        expect(names).toEqual(['whoami', 'about', 'experience', 'work', 'skills', 'references', 'contact', 'help', 'clear']);
+        expect(names).toEqual(['whoami', 'about', 'experience', 'work', 'skills', 'patch', 'references', 'contact', 'help', 'clear']);
 
         names.filter(name => name !== 'clear').forEach(name => {
             run('clear');
@@ -106,6 +106,35 @@ describe('terminal', () => {
         expect(document.querySelector<HTMLElement>('#references')?.hidden).toBe(false);
     });
 
+    it('replays the patch with the numbers from the profile', () => {
+        run('clear');
+        run('patch');
+        const { apps, minutes } = profile.patch;
+        const states = [...document.querySelectorAll('.tp-progress-state')].map(state => state.textContent);
+        expect(states).toEqual(Array.from({ length: apps }, () => 'patched'));
+        expect(text('.tp-lines')).toContain(`${minutes}:00`);
+        expect(text('.tp-lines')).toContain(`${apps} apps patched and in production, ${minutes} minutes after the release.`);
+
+        const claim = portfolio.experiences.find(({ company }) => company === 'Awardit DACH')!.description;
+        expect(claim).toContain(`within ${minutes} minutes`);
+    });
+
+    it('answers the commands that developers try', () => {
+        const click = vi.spyOn(HTMLAnchorElement.prototype, 'click').mockImplementation(() => undefined);
+        run('sudo hire saed');
+        expect(click).toHaveBeenCalledOnce();
+        expect(text('.tp-lines')).toContain(`Permission granted. Opening your mail app. If nothing happens, write to ${profile.contact.email}.`);
+
+        ['sudo su', 'rm -rf /', 'vim', 'exit'].forEach(run);
+        expect(click).toHaveBeenCalledOnce();
+        expect(text('.tp-lines')).toContain('You are not root here');
+        expect(text('.tp-lines')).toContain('Nice try');
+        expect(text('.tp-lines')).not.toContain('command not found');
+
+        run('help');
+        expect(text('.tp-lines')).not.toContain('emacs');
+    });
+
     it('runs commands from the buttons', () => {
         [...document.querySelectorAll<HTMLButtonElement>('.tp-run')].find(button => button.textContent === 'contact')!.click();
         expect(text('.tp-lines')).toContain('github.com/saedyousef');
@@ -114,7 +143,7 @@ describe('terminal', () => {
     it('says that it is interactive and offers every command', () => {
         expect(text('.tp-lines')).toContain('This is an interactive shell');
         expect([...document.querySelectorAll('.tp-run')].map(button => button.textContent))
-            .toEqual(['whoami', 'about', 'experience', 'work', 'skills', 'references', 'contact', 'help']);
+            .toEqual(['whoami', 'about', 'experience', 'work', 'skills', 'patch', 'references', 'contact', 'help']);
     });
 
     it('supports the shortcuts it shows', () => {

@@ -1,7 +1,8 @@
 import type { PortfolioData } from '../types';
 import { el, prefersStill, svg } from '../utils/dom';
-import { createSpinner, pause, TIMING } from './animation';
-import { createCommands, renderRow, type Command } from './commands';
+import { createSpinner, pause, printLineByLine, TIMING } from './animation';
+import { createCommands, renderRow, whoami, type Print } from './commands';
+import { tellJoke } from './jokes';
 
 const WELCOME = 'This is an interactive shell. Type a command, or pick one below.';
 
@@ -95,39 +96,36 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
         markCurrent(name);
 
         const echo = promptLine(raw.trim());
+        const print: Print = (...rows) => {
+            const printed = rows.map(renderRow);
+            lines.append(...printed);
+            showFrom(echo);
+            return printed;
+        };
         lines.append(echo);
 
         if (Object.keys(commands).includes(name)) {
-            const command = commands[name];
-            if (command.open && references?.hidden && !prefersStill()) {
-                void load(echo, command);
+            const output = commands[name].run(print);
+            if (output instanceof Promise) {
+                void waitFor(output, echo);
                 return;
             }
-            void command.open?.();
-            lines.append(...command.run().map(renderRow));
-            if (command.open) {
-                references?.scrollIntoView?.({ block: 'nearest' });
+            if (output) {
+                printLineByLine(print(...output), form);
             }
-        } else if (name) {
-            lines.append(renderRow(['', `${name}: command not found. Type help to see what works.`]));
+        } else if (name && !tellJoke(name, print, data.profile.contact.email)) {
+            print(['', `${name}: command not found. Type help to see what works.`]);
         }
 
         showFrom(echo);
     }
 
-    async function load(echo: HTMLElement, command: Command): Promise<void> {
+    /** Takes the prompt away until the command is done. */
+    async function waitFor(command: Promise<void>, echo: HTMLElement): Promise<void> {
         const typing = document.activeElement === input;
         busy = true;
-        const spinner = createSpinner();
-        const line = el('div', 'tp-line tp-plain', spinner.element, ` ${command.loading ?? ''}`);
-        lines.append(line);
         form.classList.add('tp-pending');
-        showFrom(echo);
-        await pause(800);
-
-        await command.open?.(spinner.element);
-        spinner.stop();
-        line.replaceWith(...command.run().map(renderRow));
+        await command;
         form.classList.remove('tp-pending');
         busy = false;
         if (typing) {
@@ -188,7 +186,7 @@ export function renderTerminal(container: HTMLElement, data: PortfolioData, refe
     lines.append(
         el('div', 'tp-welcome', WELCOME),
         promptLine('whoami'),
-        ...commands.whoami.run().map(renderRow)
+        ...whoami(data).map(renderRow)
     );
     markCurrent('whoami');
 

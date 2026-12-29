@@ -1,15 +1,17 @@
 import type { PortfolioData } from '../types';
-import { el, joined, link } from '../utils/dom';
-import { openSection } from './animation';
+import { el, joined, link, prefersStill } from '../utils/dom';
+import { createSpinner, openSection, pause } from './animation';
+import { playPatch } from './patch';
 
-type Row = [label: string, ...value: Array<Node | string>];
+export type Row = [label: string, ...value: Array<Node | string>];
+
+/** Adds rows to the screen and returns their elements. */
+export type Print = (...rows: Row[]) => HTMLElement[];
 
 export interface Command {
     help: string;
-    run: () => Row[];
-    /** Shows something on the page while a spinner runs, before the output is printed. */
-    open?: (spinner?: HTMLElement) => Promise<void>;
-    loading?: string;
+    /** Either returns its output, or prints it step by step; the prompt comes back when it is done. */
+    run: (print: Print) => Row[] | Promise<void> | void;
 }
 
 /** A command inside the text that can be clicked instead of typed. */
@@ -20,18 +22,31 @@ function runButton(name: string): HTMLElement {
     return button;
 }
 
-export function createCommands(
-    { profile, experiences, education, skills, projects, recommendations }: PortfolioData,
-    references: HTMLElement | null
-): Record<string, Command> {
+async function loadReferences(section: HTMLElement, result: Row, print: Print): Promise<void> {
+    const spinner = createSpinner();
+    const [line] = print(['', spinner.element, ' loading references']);
+    await pause(800);
+    await openSection(section, spinner.element);
+    spinner.stop();
+    line.remove();
+    print(result);
+}
+
+/** Also what the shell shows when it opens. */
+export function whoami({ profile, education, recommendations }: PortfolioData): Row[] {
+    return [
+        ...profile.about.map((paragraph, index): Row => ['', index === 0 ? el('span', 'tp-strong', paragraph) : paragraph]),
+        ...education.map((item): Row => ['', `${item.degree} in ${item.field}, ${item.institution}, ${item.start} to ${item.end}.`]),
+        ['', `${recommendations.length} people I worked with wrote about me. Run `, runButton('references'), ' to read it.']
+    ];
+}
+
+export function createCommands(data: PortfolioData, references: HTMLElement | null): Record<string, Command> {
+    const { profile, experiences, skills, projects, recommendations } = data;
     const commands: Record<string, Command> = {
         whoami: {
             help: 'who I am, in short',
-            run: () => [
-                ...profile.about.map((paragraph, index): Row => ['', index === 0 ? el('span', 'tp-strong', paragraph) : paragraph]),
-                ...education.map((item): Row => ['', `${item.degree} in ${item.field}, ${item.institution}, ${item.start} to ${item.end}.`]),
-                ['', `${recommendations.length} people I worked with wrote about me. Run `, runButton('references'), ' to read it.']
-            ]
+            run: () => whoami(data)
         },
         about: {
             help: 'more about how I work',
@@ -56,11 +71,21 @@ export function createCommands(
             help: 'what I work with',
             run: () => Object.entries(skills.skills).map(([group, items]): Row => [group, items.join(', ')])
         },
+        patch: {
+            help: `${profile.patch.apps} apps, ${profile.patch.minutes} minutes`,
+            run: print => playPatch(profile.patch, print)
+        },
         references: {
             help: 'what people say about me',
-            loading: `loading ${recommendations.length} references`,
-            open: spinner => openSection(references, spinner),
-            run: () => [['', `${recommendations.length} references, right below.`]]
+            run: print => {
+                const result: Row = ['', `${recommendations.length} references, right below.`];
+                if (references?.hidden && !prefersStill()) {
+                    return loadReferences(references, result, print);
+                }
+                void openSection(references);
+                references?.scrollIntoView?.({ block: 'nearest' });
+                return [result];
+            }
         },
         contact: {
             help: 'how to reach me',
@@ -74,7 +99,8 @@ export function createCommands(
             help: 'this list',
             run: () => [
                 ...Object.entries(commands).map(([name, command]): Row => [name, command.help]),
-                ['clear', 'empty the screen']
+                ['clear', 'empty the screen'],
+                ['', 'There are a few more. Developers tend to find them.']
             ]
         }
     };

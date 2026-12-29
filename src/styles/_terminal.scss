@@ -150,7 +150,7 @@ $light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, 
 // No window around it: the shell sits on the page like the rest of the text.
 .tp-screen {
     position: relative;
-    height: 21rem;
+    height: 22rem;
     outline: 0;
     overflow-y: auto;
     cursor: text;
@@ -189,7 +189,9 @@ $light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, 
     }
 }
 
-.tp-plain + .tp-plain {
+.tp-plain + .tp-plain,
+.tp-plain + .tp-line:not(.tp-plain),
+.tp-line:not(.tp-plain) + .tp-plain {
     margin-top: 0.6rem;
 }
 
@@ -209,6 +211,35 @@ $light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, 
 .tp-strong {
     color: var(--bright);
     font-weight: 700;
+}
+
+.tp-progress {
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+}
+
+.tp-progress-track {
+    flex: 1;
+    max-width: 20rem;
+    height: 0.65em;
+    border-radius: 0.125rem;
+    background: var(--line);
+    overflow: hidden;
+}
+
+.tp-progress-fill {
+    display: block;
+    height: 100%;
+    background: var(--text);
+
+    &.done {
+        background: var(--live);
+    }
+}
+
+.tp-progress-state {
+    min-width: 7ch;
 }
 
 .tp-prompt {
@@ -301,7 +332,7 @@ $light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, 
 
 .tp-run {
     @include mixins.plain-button;
-    padding: 0.25rem 0.5rem;
+    padding: 0.25rem 0.45rem;
     border-radius: 0.25rem;
     color: var(--body);
 
@@ -318,8 +349,8 @@ $light: conic-gradient(from var(--shine), transparent 0 62%, var(--bright) 82%, 
 .tp-keys {
     display: flex;
     align-items: center;
-    gap: 0.9rem;
-    padding-right: 0.6rem;
+    gap: 0.7rem;
+    padding-right: 0.4rem;
     color: var(--muted);
 
     // No room for the key hints, or no keyboard to use them with.
