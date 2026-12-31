@@ -1,5 +1,15 @@
 [
     {
+        "title": "Ohkomo",
+        "description": "An Arabic website for everyday disputes. One side tells the story, and visitors judge who is right, without an account. Then they see how each country voted.",
+        "links": [
+            {
+                "label": "Open it",
+                "href": "https://ohkomo.com"
+            }
+        ]
+    },
+    {
         "title": "Jordan Offers Back Office",
         "description": "The web app that runs a workshop for custom signage and handcrafted products. Employees and management handle every operation and workflow in it.",
         "links": [
